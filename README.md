@@ -111,3 +111,38 @@ Maintained independently by ZQM Computing. The documented target is dlt 1.31.0 w
 ## License
 
 MIT — see [LICENSE](LICENSE). Third-party software and datasets retain their own terms.
+
+## Validation
+
+The repository has no GitHub Actions workflow. Its local layout test checks documented paths and repository files only; it does not execute dlt, load DuckDB/Postgres, verify row counts, test merge/replace semantics, or run the Prefect schedule. The ten-row example's expected output is documented but remains design-only until a gate-3 runtime run records exact dependency versions and destination results.
+
+## Coordinate reference systems and spatial semantics
+
+Pattern 01's synthetic earthquake rows include fixed longitude/latitude pairs, but no CRS transformation or spatial analysis is performed. Treat those coordinates as fixture values only; confirm longitude/latitude order and WGS 84 semantics before using the schema for real data. Future spatial pipelines must record source CRS/SRID, coordinate order, units, reprojection, and geometry validation separately from dlt's load success.
+
+## Data provenance and licensing
+
+Pattern 01 uses ten fixed synthetic earthquake records (IDs q01–q10); they are not USGS observations. The README separately reports historical fleet demo row counts; those counts are not the expected output of this fixture. Future API/file pipelines must retain source/provider, request time, license, raw response or checksum, schema version, and transformation lineage. Repository code is MIT-licensed; dlt, DuckDB, PostgreSQL adapters, and external datasets retain their own terms.
+
+## Performance and operational limits
+
+No throughput, memory, batch-size, retry, schema-evolution, incremental loading, or production destination benchmark is established. The ten-row fixture is a functional teaching example, not a scale test. Measure extraction rate, load latency, destination write behavior, and recovery from partial loads using representative data before selecting operational settings.
+
+## Security
+
+Keep source API tokens, database URLs, passwords, and private endpoint details outside code and committed profiles. Use environment-based or managed secrets and least-privilege destination roles. Review raw payloads, logs, and exported JSONL for personal or sensitive fields. Validate merge/replace semantics on disposable destinations before applying them to retained datasets. The static layout test does not establish credential safety or destination authorization.
+
+## Relationships
+
+- **Orchestration:** [Prefect cookbook](https://github.com/ZQM-Computing/prefect-cookbook) documents a separately tested synthetic Prefect + dlt + DuckDB path; that does not validate this repository's dlt examples.
+- **Destination patterns:** [PostGIS cookbook](https://github.com/ZQM-Computing/postgis-cookbook) and [DuckDB Spatial cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) cover database destinations and analytical SQL.
+- **Visual ingestion:** [NiFi cookbook](https://github.com/ZQM-Computing/nifi-cookbook) documents a separate visual dataflow approach.
+- **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. The documented target is dlt 1.31.0 with Python 3.11+; the fleet snapshot records Python 3.12 and DuckDB 2.0.0 for the example shape. The exact dependency set and on-disk dataset/table naming remain to confirm. No Actions workflow is configured; run the local layout test explicitly and record any runtime evidence separately.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party software and datasets retain their own terms.
