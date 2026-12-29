@@ -67,16 +67,6 @@ dlt-cookbook/
 - First pattern pass: complete (all 4 patterns, design-only).
 - Next: gate-3 runtime validation against the fleet's dlt installs.
 
-## Contributing
-
-A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
-## More from this series
-
-- [prefect-cookbook](https://github.com/ZQM-Computing/prefect-cookbook) — Workflow orchestration, schedules, and deployments
-- [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) — Analytical geospatial SQL with DuckDB Spatial
-- [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — Spatial indexing, joins & KNN, SRID management, vector tiles
-
 ## Validation
 
 The repository has no GitHub Actions workflow. Its local layout test checks documented paths and repository files only; it does not execute dlt, load DuckDB/Postgres, verify row counts, test merge/replace semantics, or run the Prefect schedule. The ten-row example's expected output is documented but remains design-only until a gate-3 runtime run records exact dependency versions and destination results.
@@ -104,11 +94,20 @@ Keep source API tokens, database URLs, passwords, and private endpoint details o
 - **Visual ingestion:** [NiFi cookbook](https://github.com/ZQM-Computing/nifi-cookbook) documents a separate visual dataflow approach.
 - **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series.
 
+### More from this series
+
+- [prefect-cookbook](https://github.com/ZQM-Computing/prefect-cookbook) — Workflow orchestration, schedules, and deployments
+- [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) — Analytical geospatial SQL with DuckDB Spatial
+- [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — Spatial indexing, joins & KNN, SRID management, vector tiles
+
 ## Maintenance
 
 Maintained independently by ZQM Computing. The documented target is dlt 1.31.0 with Python 3.11+; the fleet snapshot records Python 3.12 and DuckDB 2.0.0 for the example shape. The exact dependency set and on-disk dataset/table naming remain to confirm. No Actions workflow is configured; run the local layout test explicitly and record any runtime evidence separately.
 
+## Contributing
+
+A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Third-party software and datasets retain their own terms.
-
