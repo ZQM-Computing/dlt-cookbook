@@ -21,7 +21,7 @@ A **dlt cookbook** for ELT pipelines from Python into Postgres and DuckDB. Patte
 
 **What it contributes:** Part of the ZQM Computing geospatial portfolio. The umbrella index for the series is [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks).
 
-**Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
+**Standing:** This repository is maintained independently and has no GitHub Actions workflow. Its local layout test checks that documented example paths and repository files exist; it does not execute dlt pipelines, validate Postgres/DuckDB destinations, or establish production readiness.
 
 ## Who this is for
 
