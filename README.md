@@ -29,6 +29,10 @@ A **dlt cookbook** for ELT pipelines from Python into Postgres and DuckDB. Patte
 
 Data engineers who load APIs and files into queryable tables with minimal boilerplate.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - dlt 1.31.0
